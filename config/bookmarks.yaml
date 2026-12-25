@@ -1,0 +1,27 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/bookmarks
+
+- Developer:
+    - Github:
+        - icon: github-light
+          href: https://github.com/
+    - Proxmox Helper Scripts:
+        - icon: proxmox
+          href: https://community-scripts.github.io/ProxmoxVE/
+    - Stirling PDF:
+        - icon: https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/refs/heads/main/docs/stirling.svg
+          href: http://stirling-pdf.lan:8080
+    - IT-Tools:
+        - icon: https://raw.githubusercontent.com/CorentinTh/it-tools/08d977b8cdb7ffb76adfa18ba6eb4b73795ec814/public/safari-pinned-tab.svg
+          href: http://it-tools.lan
+- Social:
+    - Reddit:
+        - icon: redit
+          href: https://reddit.com/
+    - Facebook:
+        - icon: facebook
+          href: https://facebook.com/
+    - YouTube:
+        - icon: youtube
+          href: https://youtube.com/

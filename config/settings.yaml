@@ -1,0 +1,46 @@
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/settings/
+title: Ciesielczyk Launch Page
+headerStyle: clean
+background:
+  image: https://4kwallpapers.com/images/wallpapers/man-planet-river-3840x2160-15554.jpg
+  saturate: 70
+  brightness: 70
+  opacity: 30
+hideErrors: true
+fiveColumns: true
+useEqualHeights: true
+hideVersion: true
+showStats: true
+layout:
+  fullWidth: true
+  Drives:
+    header: true
+    style: column
+    columns: 1
+  Network Services:
+    useEqualHeights: true
+    header: true
+    style: column
+    columns: 1
+    Applications:
+      header: true
+      style: column
+      columns: 1
+  Media Services:
+    header: true
+    style: column
+    columns: 1
+  Servers:
+    header: true
+    style: column
+    columns: 1
+    Calendars:
+      header: true
+      style: column
+      columns: 1
+  Bookmarks:
+    style: row
+    iconsOnly: true
+    columns: 5
+fullWidth: true

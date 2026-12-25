@@ -1,0 +1,433 @@
+---
+# Homepage services configuration.
+# Secrets are supplied at runtime via HOMEPAGE_VAR_* environment variables.
+- Drives:
+    - Media ZFS Pools:
+        widget:
+          display: list
+          type: customapi
+          url: https://pve.lan:8006/api2/json/nodes/pve/disks/zfs
+          method: GET
+          headers:
+            Authorization: "PVEAPIToken={{HOMEPAGE_VAR_PVE_TOKEN_ID}}={{HOMEPAGE_VAR_PVE_TOKEN_SECRET}}"
+          mappings:
+            - field:
+                data:
+                  0: name
+              additionalField:
+                field:
+                  data:
+                    0: free
+                format: bytes
+                additionalField:
+                  field:
+                    data:
+                      0: frag
+            - field:
+                data:
+                  1: name
+              additionalField:
+                field:
+                  data:
+                    1: free
+                format: bytes
+                additionalField:
+                  field:
+                    data:
+                      1: frag
+
+- Network Services:
+    - Pi-hole 192.168.0.4:
+        icon: pi-hole-unbound
+        href: https://192.168.0.4/admin
+        description: DNS / DHCP / Ad Blocking
+        ping: http://192.168.0.4
+        widgets:
+          - type: pihole
+            fields: ["queries", "blocked", "cached"]
+            url: https://192.168.0.4
+            version: 6
+            key: "{{HOMEPAGE_VAR_PIHOLE_KEY}}"
+          - type: customapi
+            url: https://pve.lan:8006/api2/json/nodes/pve/lxc/139/status/current
+            method: GET
+            headers:
+              Authorization: "PVEAPIToken={{HOMEPAGE_VAR_PVE_TOKEN_ID}}={{HOMEPAGE_VAR_PVE_TOKEN_SECRET}}"
+            mappings:
+              - field:
+                  data: cpus
+                label: cores
+                format: number
+              - field:
+                  data: cpu
+                label: cpu
+                format: percent
+                scale: 100
+              - field:
+                  data: maxmem
+                label: Memory
+                format: bytes
+              - field:
+                  data: mem
+                label: Used
+                format: bytes
+    - Pi-hole 192.168.0.6:
+        icon: pi-hole-unbound
+        href: https://192.168.0.6/admin
+        description: DNS / DHCP / Ad Blocking
+        ping: http://192.168.0.6
+        widgets:
+          - type: pihole
+            fields: ["queries", "blocked", "cached"]
+            url: https://192.168.0.6
+            version: 6
+            key: "{{HOMEPAGE_VAR_PIHOLE_KEY}}"
+          - type: customapi
+            url: https://pve-1.lan:8006/api2/json/nodes/pve-1/lxc/119/status/current
+            method: GET
+            headers:
+              Authorization: "PVEAPIToken={{HOMEPAGE_VAR_PVE1_TOKEN_ID}}={{HOMEPAGE_VAR_PVE1_TOKEN_SECRET}}"
+            mappings:
+              - field:
+                  data: cpus
+                label: cores
+                format: number
+              - field:
+                  data: cpu
+                label: cpu
+                format: percent
+                scale: 100
+              - field:
+                  data: maxmem
+                label: Memory
+                format: bytes
+              - field:
+                  data: mem
+                label: Used
+                format: bytes
+    - Flaresolverr:
+        icon: flaresolverr
+        href: http://flaresolverr.lan:8191
+        description: Bypass Cloudflare
+        ping: http://flaresolverr.lan:8191
+        widgets:
+          - type: customapi
+            hideErrors: true
+            url: http://flaresolverr.lan:8191
+            mappings:
+              - field: msg
+                format: text
+                label: Status
+              - field: version
+                label: Version
+    - Apt Cacher:
+        icon: mdi-pi-hole
+        href: http://apt-cacher-ng.lan:3142/acng-report.html
+        description: Caching for Apt Repositories
+        ping: http://apt-cacher-ng.lan:3142
+        widget:
+          type: iframe
+          name: Cache Stats
+          src: http://apt-cacher-ng.lan:3142/acng-report.html
+          classes: h-20
+          referrerPolicy: same-origin
+          allowFullscreen: false
+          loadingStrategy: eager
+          allowScrolling: no
+    - SearXNG:
+        icon: searxng
+        href: http://searxng.lan:8080
+        description: Private metasearch engine
+        ping: http://searxng.lan:8080
+    - Applications:
+        - Open WebUI:
+            icon: open-webui-light
+            href: http://openwebui.lan:8080
+            description: AI Chat
+            ping: http://openwebui.lan:8080
+        - 2FAuth:
+            icon: https://raw.githubusercontent.com/Bubka/2FAuth/refs/heads/master/public/logo.svg
+            href: http://2fauth.lan
+            description: 2FA / TOTP Manager
+            ping: http://2fauth.lan
+        - Stirling PDF:
+            icon: https://raw.githubusercontent.com/selfhst/icons/refs/heads/main/svg/stirling-pdf.svg
+            href: http://stirling-pdf.lan:8080/
+            description: PDF Toolkit
+            ping: http://stirling-pdf.lan:8080
+
+- Media Services:
+    - Jellyseerr:
+        icon: https://raw.githubusercontent.com/loganmarchione/homelab-svg-assets/main/assets/jellyseerr.svg
+        href: http://jellyseerr.lan:5055
+        description: TV Series / Movie Requester
+        ping: http://jellyseerr.lan
+        widgets:
+          - type: overseerr
+            fields: ["pending", "approved", "available", "processing"]
+            url: http://jellyseerr.lan:5055
+            key: "{{HOMEPAGE_VAR_JELLYSEERR_KEY}}"
+    - Jellyfin:
+        icon: jellyfin
+        href: http://jellyfin.lan:8096
+        description: Media Server
+        ping: http://jellyfin.lan
+    - Sonarr:
+        icon: sonarr.png
+        href: http://sonarr.lan:8989
+        description: TV Series Organizer
+        ping: http://sonarr.lan
+        widgets:
+          - type: sonarr
+            fields: ["wanted", "queued", "series"]
+            url: http://sonarr.lan:8989
+            key: "{{HOMEPAGE_VAR_SONARR_KEY}}"
+            enableQueue: false
+            refreshInterval: 5000
+    - Radarr:
+        icon: radarr.png
+        href: http://radarr.lan:7878
+        description: Movie Organizer
+        ping: http://radarr.lan
+        widgets:
+          - type: radarr
+            fields: ["wanted", "queued", "movies"]
+            url: http://radarr.lan:7878
+            key: "{{HOMEPAGE_VAR_RADARR_KEY}}"
+            enableQueue: false
+            refreshInterval: 5000
+    - Tdarr:
+        icon: tdarr.png
+        href: http://tdarr.lan:8265
+        description: Media Transcoder / Media Health Checker
+        ping: http://tdarr.lan
+        widgets:
+          - type: tdarr
+            fields: ["queue", "processed", "errored", "saved"]
+            url: http://tdarr.lan:8265
+            refreshInterval: 5000
+          - type: customapi
+            url: https://pve.lan:8006/api2/json/nodes/pve/lxc/138/status/current
+            method: GET
+            headers:
+              Authorization: "PVEAPIToken={{HOMEPAGE_VAR_PVE_TOKEN_ID}}={{HOMEPAGE_VAR_PVE_TOKEN_SECRET}}"
+            mappings:
+              - field:
+                  data: cpus
+                label: cores
+                format: number
+              - field:
+                  data: maxmem
+                label: Memory
+                format: bytes
+              - field:
+                  data: maxdisk
+                label: Disk Size
+                format: bytes
+              - field:
+                  data: disk
+                label: Disk Used
+                format: bytes
+    - Prowlarr:
+        icon: prowlarr.png
+        href: http://prowlarr.lan:9696
+        description: Indexer Manager
+        ping: http://prowlarr.lan
+        widgets:
+          - type: prowlarr
+            fields: ["numberOfGrabs", "numberOfQueries", "numberOfFailGrabs", "numberOfFailQueries"]
+            url: http://prowlarr.lan:9696
+            key: "{{HOMEPAGE_VAR_PROWLARR_KEY}}"
+            refreshInterval: 5000
+    - qBittorrent:
+        icon: qbittorrent.png
+        href: http://qbittorrent.lan:8090
+        description: TV Series / Movie Downloader
+        ping: http://qbittorrent.lan
+        widgets:
+          - type: qbittorrent
+            url: http://qbittorrent.lan:8090
+            username: root
+            password: "{{HOMEPAGE_VAR_QBT_PASSWORD}}"
+            enableLeechProgress: false
+            refreshInterval: 5000
+    - Bitmagnet:
+        icon: https://raw.githubusercontent.com/selfhst/icons/refs/heads/main/webp/bitmagnet.webp
+        href: http://bitmagnet.lan:3333
+        description: BitTorrent indexer, DHT crawler, content classifier, torrent search engine
+        ping: http://bitmagnet.lan
+        widgets:
+          - type: customapi
+            url: http://bitmagnet.lan:3333/status
+            method: GET
+            mappings:
+              - field:
+                  info: version
+                label: Version
+              - field:
+                  details:
+                    dht: status
+                label: DHT
+              - field:
+                  details:
+                    postgres: status
+                label: Postgres
+              - field:
+                  details:
+                    tmdb: status
+                label: TMDB
+    - Controlarr:
+        icon: mdi-view-dashboard
+        href: http://controlarr-dev.lan:8080
+        description: Media Stack Manager
+        ping: http://controlarr-dev.lan:8080/api/health
+        widgets:
+          - type: customapi
+            url: http://controlarr-dev.lan:8080/api/health
+            method: GET
+            mappings:
+              - field: version
+                label: Version
+              - field: ok
+                label: Healthy
+                format: text
+
+- Servers:
+    - Proxmox Server 1:
+        icon: proxmox-light
+        href: https://pve.lan:8006
+        target: _blank
+        description: pve.lan proxmox hypervisor
+        ping: https://pve.lan
+        widgets:
+          - type: proxmox
+            url: https://pve.lan:8006
+            username: "{{HOMEPAGE_VAR_PVE_TOKEN_ID}}"
+            password: "{{HOMEPAGE_VAR_PVE_TOKEN_SECRET}}"
+            fields: ["resources.cpu", "resources.mem", "vms", "lxc"]
+          - type: customapi
+            url: https://pve.lan:8006/api2/json/nodes/pve/status
+            method: GET
+            headers:
+              Authorization: "PVEAPIToken={{HOMEPAGE_VAR_PVE_TOKEN_ID}}={{HOMEPAGE_VAR_PVE_TOKEN_SECRET}}"
+            mappings:
+              - field:
+                  data:
+                    cpuinfo: cpus
+                label: cores
+                format: number
+              - field:
+                  data:
+                    memory: total
+                format: bytes
+                label: Total Mem
+              - field:
+                  data:
+                    rootfs: total
+                format: bytes
+                label: Disk Size
+              - field:
+                  data:
+                    rootfs: free
+                format: bytes
+                label: Disk Free
+    - Proxmox Server 2:
+        icon: proxmox-light
+        href: https://pve-1.lan:8006
+        target: _blank
+        description: pve-1.lan proxmox hypervisor
+        ping: https://pve-1.lan
+        widgets:
+          - type: proxmox
+            url: https://pve-1.lan:8006
+            username: "{{HOMEPAGE_VAR_PVE1_TOKEN_ID}}"
+            password: "{{HOMEPAGE_VAR_PVE1_TOKEN_SECRET}}"
+            fields: ["resources.cpu", "resources.mem", "vms", "lxc"]
+          - type: customapi
+            url: https://pve-1.lan:8006/api2/json/nodes/pve-1/status
+            method: GET
+            headers:
+              Authorization: "PVEAPIToken={{HOMEPAGE_VAR_PVE1_TOKEN_ID}}={{HOMEPAGE_VAR_PVE1_TOKEN_SECRET}}"
+            mappings:
+              - field:
+                  data:
+                    cpuinfo: cpus
+                label: cores
+                format: number
+              - field:
+                  data:
+                    memory: total
+                format: bytes
+                label: Total Mem
+              - field:
+                  data:
+                    rootfs: total
+                format: bytes
+                label: Disk Size
+              - field:
+                  data:
+                    rootfs: free
+                format: bytes
+                label: Disk Free
+    - Proxmox Server 3:
+        icon: proxmox-light
+        href: https://pve-r.lan:8006
+        target: _blank
+        description: PVE-R remote proxmox hypervisor
+        ping: https://pve-r.lan:8006
+        widgets:
+          - type: proxmox
+            url: https://pve-r.lan:8006
+            username: "{{HOMEPAGE_VAR_PVE_TOKEN_ID}}"
+            password: "{{HOMEPAGE_VAR_PVE_TOKEN_SECRET}}"
+            fields: ["resources.cpu", "resources.mem", "vms", "lxc"]
+          - type: customapi
+            url: https://pve-r.lan:8006/api2/json/nodes/PVE-R/status
+            method: GET
+            headers:
+              Authorization: "PVEAPIToken={{HOMEPAGE_VAR_PVE_TOKEN_ID}}={{HOMEPAGE_VAR_PVE_TOKEN_SECRET}}"
+            mappings:
+              - field:
+                  data:
+                    cpuinfo: cpus
+                label: cores
+                format: number
+              - field:
+                  data:
+                    memory: total
+                format: bytes
+                label: Total Mem
+              - field:
+                  data:
+                    rootfs: total
+                format: bytes
+                label: Disk Size
+              - field:
+                  data:
+                    rootfs: free
+                format: bytes
+                label: Disk Free
+    - Backup Server Local:
+        icon: proxmox
+        href: https://pbs.lan:8007
+        description: pbs local server
+        ping: https://pbs.lan
+    - Calendars:
+        - Calendar:
+            name: Media Release Calendar | Movies | TV Shows
+            widget:
+              type: calendar
+              view: monthly
+              maxEvents: 6
+              firstDayInWeek: sunday
+              integrations:
+                - type: sonarr
+                  service_group: Media Services
+                  service_name: Sonarr
+                - type: radarr
+                  service_group: Media Services
+                  service_name: Radarr
+                - type: ical
+                  url: "{{HOMEPAGE_VAR_GOOGLE_ICAL}}"
+                  name: Personal
+                  color: orange
